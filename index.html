@@ -14,12 +14,12 @@
 
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: url('https://img.freepik.com/photos-gratuite/abeille-style-fantastique-dans-nature_23-2151176547.jpg?semt=ais_hybrid&w=740') no-repeat center center fixed;
-            background-size: cover;
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
             min-height: 100vh;
             padding: 20px;
             color: #fff;
             position: relative;
+            overflow-x: hidden;
         }
 
         body::before {
@@ -107,17 +107,63 @@
             font-weight: bold;
         }
 
-        .boosters-container {
+        /* Affichage du pool de drop */
+        .drop-pool-display {
+            background: linear-gradient(45deg, #f39c12, #e67e22);
+            padding: 15px 30px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            border: 2px solid rgba(255, 255, 255, 0.2);
             display: flex;
-            justify-content: center;
-            gap: 30px;
-            margin: 40px 0;
-            flex-wrap: wrap;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .drop-pool-label {
+            font-size: 0.9em;
+            opacity: 0.9;
+            margin-bottom: 5px;
+        }
+
+        .drop-pool-value {
+            font-size: 1.8em;
+            font-weight: bold;
+            color: #feca57;
+        }
+
+        /* Affichage du dernier alignement */
+        .last-alignment-display {
+            background: linear-gradient(45deg, #9b59b6, #8e44ad);
+            padding: 15px 30px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .last-alignment-label {
+            font-size: 0.9em;
+            opacity: 0.9;
+            margin-bottom: 5px;
+        }
+
+        .last-alignment-value {
+            font-size: 1.8em;
+            font-weight: bold;
+            color: #e74c3c;
         }
 
         .boosters {
             display: flex;
+            justify-content: center;
             gap: 20px;
+            margin: 40px 0;
             flex-wrap: wrap;
         }
 
@@ -125,13 +171,20 @@
             background: rgba(0, 0, 0, 0.7);
             border-radius: 15px;
             padding: 25px;
-            min-width: 200px;
             text-align: center;
             backdrop-filter: blur(10px);
             border: 3px solid rgba(255,255,255,0.3);
             transition: transform 0.3s, box-shadow 0.3s;
             cursor: pointer;
             position: relative;
+        }
+
+        .booster.bronze {
+            min-width: 200px;
+        }
+
+        .booster.silver, .booster.gold {
+            min-width: 160px;
         }
 
         .booster::before {
@@ -197,17 +250,13 @@
             margin: 10px auto;
             border-radius: 10px;
             object-fit: contain;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 5px;
         }
 
         .booster .info {
             opacity: 0.9;
             margin: 10px 0;
-        }
-
-        .booster .chance {
-            color: #ffd700;
-            font-weight: bold;
-            margin: 5px 0;
         }
 
         .booster button {
@@ -266,61 +315,6 @@
             color: white;
             border-color: #10ac84;
             box-shadow: 0 4px 15px rgba(16, 172, 132, 0.4);
-        }
-
-        .last-quad {
-            background: rgba(0, 0, 0, 0.7);
-            border-radius: 15px;
-            padding: 25px;
-            min-width: 200px;
-            text-align: center;
-            backdrop-filter: blur(10px);
-            border: 3px solid rgba(255, 215, 0, 0.5);
-            position: relative;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .last-quad::before {
-            content: '';
-            position: absolute;
-            top: -3px;
-            left: -3px;
-            right: -3px;
-            bottom: -3px;
-            background: linear-gradient(45deg, #ffd700, #ffed4e, #feca57, #ffd700);
-            border-radius: 17px;
-            z-index: -1;
-            animation: quadGlow 1.5s ease-in-out infinite alternate;
-        }
-
-        .last-quad h2 {
-            margin-bottom: 15px;
-            font-size: 1.5em;
-            color: #ffd700;
-        }
-
-        .last-quad-image {
-            width: 120px;
-            height: 120px;
-            border-radius: 10px;
-            object-fit: contain;
-            margin-bottom: 15px;
-            border: 3px solid rgba(255, 215, 0, 0.5);
-        }
-
-        .last-quad .card-info {
-            font-size: 1.1em;
-            color: #ffd700;
-            font-weight: bold;
-        }
-
-        .last-quad .no-quad {
-            font-size: 1.1em;
-            color: rgba(255, 255, 255, 0.7);
-            font-style: italic;
         }
 
         .cards-reveal {
@@ -474,32 +468,6 @@
             }
         }
 
-        .card.is-rare {
-            border-color: #ff00ff;
-            animation: rarePulse 2s infinite, cardFlip 0.6s ease-out;
-        }
-
-        .card.is-rare::before {
-            background: linear-gradient(45deg, #ff00ff, #ff1493, #8a2be2, #ff00ff);
-            animation: rareGlow 2s linear infinite;
-        }
-
-        @keyframes rareGlow {
-            0% { filter: hue-rotate(0deg); }
-            100% { filter: hue-rotate(360deg); }
-        }
-
-        @keyframes rarePulse {
-            0%, 100% {
-                box-shadow: 0 0 30px #ff00ff, 0 0 60px #ff00ff;
-                transform: scale(1);
-            }
-            50% {
-                box-shadow: 0 0 50px #ff00ff, 0 0 100px #ff00ff;
-                transform: scale(1.05);
-            }
-        }
-
         .card-count {
             position: absolute;
             bottom: 10px;
@@ -537,152 +505,100 @@
             background: linear-gradient(45deg, #feca57, #ff6b9d);
         }
 
-        /* Styles pour le panneau déplaçable de triche */
-        .cheat-panel {
+        /* Animation de drop */
+        .drop-animation {
             position: fixed;
-            top: 100px;
-            right: 20px;
-            width: 320px;
-            background: rgba(0, 0, 0, 0.85);
-            border: 3px solid #079992;
-            border-radius: 15px;
-            padding: 20px;
-            z-index: 999;
-            backdrop-filter: blur(10px);
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-            cursor: move;
-        }
-
-        .cheat-panel:hover {
-            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.7);
-        }
-
-        .cheat-panel.collapsed {
-            height: 50px;
-            overflow: hidden;
-        }
-
-        .cheat-panel-header {
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
             display: flex;
-            justify-content: space-between;
+            justify-content: center;
             align-items: center;
-            margin-bottom: 15px;
-            padding-bottom: 10px;
-            border-bottom: 2px solid #079992;
+            z-index: 9999;
+            background: rgba(0, 0, 0, 0.85);
+            animation: dropFadeIn 0.5s ease;
         }
 
-        .cheat-panel h3 {
-            color: #38ada9;
-            font-size: 1.3em;
-            margin: 0;
-            text-shadow: 0 2px 5px rgba(0,0,0,0.3);
+        @keyframes dropFadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
         }
 
-        .cheat-toggle-btn {
-            background: linear-gradient(45deg, #38ada9, #079992);
-            color: white;
-            border: 2px solid #fff;
-            padding: 8px 15px;
-            border-radius: 12px;
-            font-size: 0.9em;
-            cursor: pointer;
-            font-weight: bold;
-            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
-            transition: all 0.3s ease;
-        }
-
-        .cheat-toggle-btn:hover {
-            background: linear-gradient(45deg, #079992, #38ada9);
-            transform: scale(1.05);
-        }
-
-        .collapse-btn {
-            background: transparent;
-            color: #38ada9;
-            border: none;
-            font-size: 1.5em;
-            cursor: pointer;
-            padding: 0 5px;
-            transition: all 0.3s ease;
-        }
-
-        .collapse-btn:hover {
-            color: #fff;
-            transform: scale(1.2);
-        }
-
-        .cheat-content {
-            display: flex;
-            flex-direction: column;
-            gap: 15px;
-        }
-
-        .cheat-content label {
-            font-size: 1.1em;
-            font-weight: bold;
-            color: #38ada9;
-            text-align: center;
-        }
-
-        .cheat-content select {
-            padding: 12px;
-            border-radius: 10px;
-            border: 2px solid #079992;
-            background: #1a1a1a;
-            color: white;
-            font-size: 1em;
-            cursor: pointer;
-            transition: all 0.3s ease;
-        }
-
-        .cheat-content select:hover {
-            border-color: #38ada9;
-            box-shadow: 0 0 10px rgba(56, 173, 169, 0.5);
-        }
-
-        .cheat-content button {
-            background: linear-gradient(45deg, #ff6b9d, #c44569);
-            color: white;
-            border: none;
-            padding: 12px 20px;
+        .drop-popup {
+            background: linear-gradient(135deg, #f39c12, #e67e22, #f39c12);
+            padding: 30px;
             border-radius: 20px;
+            text-align: center;
+            max-width: 500px;
+            animation: dropScaleIn 0.6s ease;
+            border: 4px solid #feca57;
+            box-shadow: 0 0 40px rgba(243, 156, 18, 0.8);
+            position: relative;
+            overflow: hidden;
+            z-index: 10000;
+        }
+
+        @keyframes dropScaleIn {
+            from { 
+                transform: scale(0.2) rotate(-5deg);
+                opacity: 0;
+            }
+            to { 
+                transform: scale(1) rotate(0deg);
+                opacity: 1;
+            }
+        }
+
+        .drop-popup-icon {
+            font-size: 6em;
+            margin-bottom: 15px;
+            animation: dropBounce 0.8s infinite;
+            filter: drop-shadow(0 0 15px rgba(255, 255, 255, 0.8));
+        }
+
+        @keyframes dropBounce {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-20px) scale(1.1); }
+        }
+
+        .drop-popup-title {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            color: white;
+            text-shadow: 0 0 15px rgba(0,0,0,0.8);
+            background: linear-gradient(45deg, #f39c12, #e67e22);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .drop-popup-description {
+            font-size: 1.3em;
+            margin-bottom: 20px;
+            color: white;
+            font-weight: bold;
+            text-shadow: 0 0 8px rgba(0,0,0,0.5);
+        }
+
+        .drop-close {
+            padding: 12px 25px;
+            background: linear-gradient(45deg, #f39c12, #e67e22);
+            border: none;
+            border-radius: 50px;
+            color: white;
             font-size: 1.1em;
             cursor: pointer;
+            transition: all 0.3s;
             font-weight: bold;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
-            transition: all 0.3s ease;
-            text-transform: uppercase;
-            letter-spacing: 1px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            z-index: 10001;
         }
 
-        .cheat-content button:hover {
+        .drop-close:hover {
+            background: linear-gradient(45deg, #e67e22, #f39c12);
             transform: scale(1.05);
-            background: linear-gradient(45deg, #feca57, #ff6b9d);
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
-        }
-
-        .cheat-status {
-            font-size: 1em;
-            font-weight: bold;
-            color: #ffd700;
-            text-align: center;
-            padding: 10px;
-            background: rgba(255, 215, 0, 0.1);
-            border-radius: 10px;
-            border: 1px solid rgba(255, 215, 0, 0.3);
-            margin-top: 10px;
-            display: none;
-        }
-
-        .cheat-status.active {
-            display: block;
-            animation: statusFadeIn 0.5s ease-out;
-        }
-
-        @keyframes statusFadeIn {
-            from { opacity: 0; transform: translateY(-10px); }
-            to { opacity: 1; transform: translateY(0); }
+            box-shadow: 0 8px 20px rgba(0,0,0,0.4);
         }
 
         @media (max-width: 1024px) and (min-width: 769px) {
@@ -721,21 +637,6 @@
                 gap: 18px;
                 padding: 15px;
             }
-
-            .last-quad {
-                min-width: 180px;
-                padding: 20px;
-            }
-
-            .last-quad-image {
-                width: 100px;
-                height: 100px;
-            }
-
-            .cheat-panel {
-                width: 300px;
-                right: 15px;
-            }
         }
 
         @media (max-width: 768px) {
@@ -761,11 +662,6 @@
                 height: 140px;
             }
 
-            .boosters-container {
-                flex-direction: column;
-                align-items: center;
-            }
-
             .boosters {
                 flex-direction: column;
                 align-items: center;
@@ -789,23 +685,6 @@
                 right: 15px;
                 padding: 10px 20px;
                 font-size: 1em;
-            }
-
-            .last-quad {
-                width: 100%;
-                max-width: 300px;
-                margin-top: 20px;
-            }
-
-            .last-quad-image {
-                width: 100px;
-                height: 100px;
-            }
-
-            .cheat-panel {
-                width: 280px;
-                right: 10px;
-                top: 80px;
             }
         }
 
@@ -862,16 +741,6 @@
             border-color: #ffd700;
         }
 
-        .collection-card.rare {
-            border-color: #ff00ff;
-            animation: rareBorderGlow 3s infinite;
-        }
-
-        @keyframes rareBorderGlow {
-            0%, 100% { border-color: #ff00ff; box-shadow: 0 0 10px #ff00ff; }
-            50% { border-color: #8a2be2; box-shadow: 0 0 20px #8a2be2; }
-        }
-
         .collection-card img {
             width: 100%;
             height: 160px;
@@ -886,20 +755,80 @@
             color: #ffd700;
         }
 
-        .collection-card .card-label.rare {
-            color: #ff00ff;
+        /* Style pour le bouton de sauvegarde manuelle */
+        .save-button {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: linear-gradient(45deg, #10ac84, #1dd1a1);
+            color: white;
+            border: none;
+            padding: 15px 25px;
+            border-radius: 25px;
+            font-size: 1em;
+            cursor: pointer;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
+            transition: all 0.3s ease;
+            z-index: 100;
         }
 
-        .rare-indicator {
-            position: absolute;
-            top: 5px;
-            right: 5px;
-            background: linear-gradient(45deg, #ff00ff, #8a2be2);
+        .save-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Style pour l'indicateur de sauvegarde */
+        .save-indicator {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            background: rgba(0, 0, 0, 0.7);
             color: white;
-            padding: 3px 8px;
-            border-radius: 10px;
-            font-size: 0.7em;
+            padding: 10px 15px;
+            border-radius: 15px;
+            font-size: 0.9em;
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            display: none;
+            z-index: 100;
+        }
+
+        .save-indicator.show {
+            display: block;
+            animation: fadeInOut 2s ease;
+        }
+
+        @keyframes fadeInOut {
+            0% { opacity: 0; }
+            20% { opacity: 1; }
+            80% { opacity: 1; }
+            100% { opacity: 0; }
+        }
+
+        /* Style pour le compteur d'alignement */
+        .alignment-counter {
+            background: linear-gradient(45deg, #9b59b6, #8e44ad);
+            padding: 15px 30px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .alignment-counter-label {
+            font-size: 0.9em;
+            opacity: 0.9;
+            margin-bottom: 5px;
+        }
+
+        .alignment-counter-value {
+            font-size: 1.8em;
             font-weight: bold;
+            color: #e74c3c;
         }
     </style>
 </head>
@@ -908,7 +837,6 @@
         <header>
             <h1>Jeu de Collection de Cartes</h1>
             <p class="subtitle">Obtiens un carré (4 cartes identiques) en un seul tirage</p>
-            <p class="subtitle">✨ Cartes 13 et 21 sont ultra-rares ! ✨</p>
         </header>
 
         <div class="stats">
@@ -924,66 +852,55 @@
                 <h3>Taux de réussite</h3>
                 <div class="value" id="winRate">0%</div>
             </div>
+            <div class="drop-pool-display">
+                <h3>POOL DE DROP</h3>
+                <div class="drop-pool-value" id="dropPoolValue">0 pièces</div>
+                <div class="drop-pool-info" id="dropPoolInfo">Chance de gagner des pièces</div>
+            </div>
+            <div class="alignment-counter">
+                <h3>BONUS PROGRESSION</h3>
+                <div class="alignment-counter-value" id="alignmentCounterValue">?</div>
+                <div class="alignment-counter-info" id="alignmentCounterInfo">Prochain bonus</div>
+            </div>
+            <div class="last-alignment-display">
+                <h3>DERNIER BONUS</h3>
+                <div class="last-alignment-value" id="lastAlignmentValue">Aucun</div>
+                <div class="last-alignment-info" id="lastAlignmentInfo">Bonus spécial activé</div>
+            </div>
         </div>
 
-        <div class="boosters-container">
-            <div class="boosters">
-                <div class="booster bronze">
-                    <img src="https://i.ibb.co/7JsBRrCn/IMG-5885.png" alt="Bronze" class="booster-image">
-                    <h2>🥉 Bronze</h2>
-                    <div class="info">4 cartes</div>
-                    <div class="chance">Chance de carré: 0.5%</div>
-                    <div class="quantity-selector">
-                        <button class="quantity-btn active" onclick="selectQuantity(this, 'bronze', 1)">1</button>
-                        <button class="quantity-btn" onclick="selectQuantity(this, 'bronze', 5)">5</button>
-                        <button class="quantity-btn" onclick="selectQuantity(this, 'bronze', 10)">10</button>
-                        <button class="quantity-btn" onclick="selectQuantity(this, 'bronze', 30)">30</button>
-                        <button class="quantity-btn" onclick="selectQuantity(this, 'bronze', 50)">50</button>
-                        <button class="quantity-btn" onclick="selectQuantity(this, 'bronze', 100)">100</button>
-                    </div>
-                    <button onclick="openBooster(4, 'Bronze')">Ouvrir</button>
+        <div class="boosters">
+            <div class="booster bronze">
+                <img src="https://i.ibb.co/7JsBRrCn/IMG-5885.png" alt="Bronze" class="booster-image">
+                <h2>🥉 Bronze</h2>
+                <div class="info">4 cartes</div>
+                <div class="quantity-selector">
+                    <button class="quantity-btn active" onclick="selectQuantity(this, 'bronze', 1)">1</button>
+                    <button class="quantity-btn" onclick="selectQuantity(this, 'bronze', 5)">5</button>
+                    <button class="quantity-btn" onclick="selectQuantity(this, 'bronze', 10)">10</button>
+                    <button class="quantity-btn" onclick="selectQuantity(this, 'bronze', 30)">30</button>
+                    <button class="quantity-btn" onclick="selectQuantity(this, 'bronze', 50)">50</button>
+                    <button class="quantity-btn" onclick="selectQuantity(this, 'bronze', 100)">100</button>
                 </div>
-                <div class="booster silver">
-                    <img src="https://i.ibb.co/20bnDRgP/IMG-5721.png" alt="Silver" class="booster-image">
-                    <h2>🥈 Silver</h2>
-                    <div class="info">5 cartes</div>
-                    <div class="chance">Chance de carré: 1.5%</div>
-                    <button onclick="openBooster(5, 'Silver')">Ouvrir</button>
-                </div>
-                <div class="booster gold">
-                    <img src="https://i.ibb.co/0pjVfMTt/IMG-6165.png" alt="Gold" class="booster-image">
-                    <h2>🥇 Gold</h2>
-                    <div class="info">7 cartes</div>
-                    <div class="chance">Chance de carré: 4%</div>
-                    <button onclick="openBooster(7, 'Gold')">Ouvrir</button>
-                </div>
+                <button onclick="openBooster(4, 'Bronze')">Ouvrir</button>
             </div>
-            
-            <div class="last-quad">
-                <h2>🃏 Dernier Carré</h2>
-                <div id="lastQuadImage">
-                    <div class="no-quad">Aucun carré obtenu</div>
-                </div>
-                <div id="lastQuadInfo" class="card-info"></div>
+            <div class="booster silver">
+                <img src="https://i.ibb.co/20bnDRgP/IMG-5721.png" alt="Silver" class="booster-image">
+                <h2>🥈 Silver</h2>
+                <div class="info">5 cartes</div>
+                <button onclick="openBooster(5, 'Silver')">Ouvrir</button>
+            </div>
+            <div class="booster gold">
+                <img src="https://i.ibb.co/0pjVfMTt/IMG-6165.png" alt="Gold" class="booster-image">
+                <h2>🥇 Gold</h2>
+                <div class="info">7 cartes</div>
+                <button onclick="openBooster(7, 'Gold')">Ouvrir</button>
             </div>
         </div>
 
         <div class="collection">
-            <h2>📚 Galerie des 30 Cartes</h2>
+            <h2>📚 Galerie des 21 Cartes</h2>
             <div class="collection-grid" id="collectionGrid"></div>
-        </div>
-    </div>
-
-    <div class="cheat-panel" id="cheatPanel">
-        <div class="cheat-panel-header">
-            <h3>✨ Forcer Carré Aligné</h3>
-            <button class="collapse-btn" onclick="toggleCheatPanel()">−</button>
-        </div>
-        <div class="cheat-content">
-            <label for="alignedCardSelect">Carte à forcer au prochain tirage :</label>
-            <select id="alignedCardSelect"></select>
-            <button onclick="setForcedQuad()">Confirmer l'alignement</button>
-            <div id="cheatStatus" class="cheat-status"></div>
         </div>
     </div>
 
@@ -995,12 +912,14 @@
         </div>
     </div>
 
+    <!-- Bouton de sauvegarde manuelle -->
+    <button class="save-button" onclick="manualSave()">💾 Sauvegarder</button>
+    
+    <!-- Indicateur de sauvegarde -->
+    <div class="save-indicator" id="saveIndicator">Sauvegarde effectuée</div>
+
     <script>
-        const TOTAL_CARD_TYPES = 30;
-        // Cartes ultra-rares (13, 21) - la carte 24 a été supprimée
-        const RARE_CARDS = [13, 21];
-        // Cartes pour l'alignement automatique
-        const ALIGNMENT_CARDS = [2, 9, 10, 11, 12, 14, 15, 16, 17, 18, 19, 20, 22, 24, 29, 30];
+        const TOTAL_CARD_TYPES = 21;
         const cardImages = {
             1: 'https://i.ibb.co/r2kRpBqz/IMG-6174.png',
             2: 'https://i.ibb.co/TMdW3dZq/IMG-6173.png',
@@ -1009,170 +928,236 @@
             5: 'https://i.ibb.co/4RJ0TCYh/IMG-6170.png',
             6: 'https://i.ibb.co/ymyr0ws7/IMG-6169.png',
             7: 'https://i.ibb.co/Dg4FYW5L/IMG-6168.png',
-            8: 'https://i.ibb.co/ccJBN1SJ/IMG-6390-Photoroom.png',
-            9: 'https://i.ibb.co/xtnS66YC/IMG-6391-Photoroom.png',
+            8: 'https://i.ibb.co/PzPSBNW0/IMG-6167.png',
+            9: 'https://i.ibb.co/F4WrT6Sb/IMG-6166.png',
             10: 'https://i.ibb.co/0pjVfMTt/IMG-6165.png',
             11: 'https://i.ibb.co/hRtd2JHD/IMG-6164.png',
-            12: 'https://i.ibb.co/TqmtrswT/IMG-5993.png',
-            13: 'https://i.ibb.co/hxXnkQh7/IMG-5861.png',
-            14: 'https://i.ibb.co/gFvdnRtM/IMG-6394-Photoroom.png',
-            15: 'https://i.ibb.co/ZRFjM91q/IMG-5895.png',
-            16: 'https://i.ibb.co/tMrQbLQw/IMG-5948.png',
-            17: 'https://i.ibb.co/tpChkH7K/IMG-7309.png',
-            18: 'https://i.ibb.co/zVFsKGd1/IMG-6397-Photoroom.png',
-            19: 'https://i.ibb.co/Y77Xz10s/IMG-6396-Photoroom.png',
-            20: 'https://i.ibb.co/zhDRD41r/IMG-7313.png',
-            21: 'https://i.ibb.co/DHBNtX7t/IMG-6573.png',
-            22: 'https://i.ibb.co/mrqDQpy4/IMG-6395-Photoroom.png',
-            23: 'https://i.ibb.co/2YpQxB1Y/IMG-6620.png',
-            24: 'https://i.ibb.co/JjxRcYMW/IMG-5901.png',
-            25: 'https://i.ibb.co/j9yGWypN/IMG-6388-Photoroom.png',
-            26: 'https://i.ibb.co/5XXqZ6G4/IMG-6389-Photoroom.png',
-            27: 'https://i.ibb.co/0yVG7Kty/IMG-7312.png',
-            28: 'https://i.ibb.co/FbXjBTNm/IMG-6426-Photoroom.png',
-            29: 'https://i.ibb.co/1t6HnnvW/IMG-6425-Photoroom.png',
-            30: 'https://i.ibb.co/2YcpSjpp/IMG-6424-Photoroom.png'
+            12: 'https://i.ibb.co/hxXnkQh7/IMG-5861.png',
+            13: 'https://i.ibb.co/kszc1xVw/IMG-5858.png',
+            14: 'https://i.ibb.co/ZRFjM91q/IMG-5895.png',
+            15: 'https://i.ibb.co/C5M6DHcS/IMG-7356-Photoroom.png',
+            16: 'https://i.ibb.co/JwCygB4T/IMG-6460-Photoroom.png',
+            17: 'https://i.ibb.co/2YpQxB1Y/IMG-6620.png',
+            18: 'https://i.ibb.co/qLZ05xGV/IMG-6461-Photoroom.png',
+            19: 'https://i.ibb.co/qL1chxtM/IMG-5898.png',
+            20: 'https://i.ibb.co/V0zNBRgq/IMG-6834.png',
+            21: 'https://i.ibb.co/whJNdnxZ/symbol1.png'
         };
 
-        // Probabilités de carré par type de booster (réduites)
+        // Probabilités de carré par type de booster (environ 1 chance sur 1 million)
         const boosterChances = {
-            bronze: 0.005,  // 0.5% de chance
-            silver: 0.015,  // 1.5% de chance
-            gold: 0.04      // 4% de chance
+            bronze: 0.000001,  // 0.0001% de chance (1 sur 1 million)
+            silver: 0.000005,  // 0.0005% de chance
+            gold: 0.00001      // 0.001% de chance
         };
 
-        // Probabilités des cartes rares par booster
-        const rareCardChances = {
-            bronze: 0.002,  // 0.2% de chance par carte
-            silver: 0.005,  // 0.5% de chance par carte
-            gold: 0.01      // 1% de chance par carte
-        };
+        // Variables pour le système de drop
+        let dropPool = 0; // Nombre de pièces dans le pool de drop
+        let dropCounter = 0; // Compteur pour ajouter des pièces au pool tous les 10 tours
+
+        // Variables pour le système d'alignement automatique
+        let alignmentCounter = 0; // Compteur pour l'alignement automatique
+        const alignmentThreshold = 2500; // Seuil d'alignement (tous les 2500 tours)
+        const alignmentCards = [11, 21, 18, 16, 15, 2, 14]; // Cartes qui peuvent s'aligner
+        let lastAlignmentCard = null; // Dernière carte alignée
 
         let attempts = 0;
         let wins = 0;
-        let lastQuadCard = null;
         let quantities = {
             bronze: 1,
             silver: 1,
             gold: 1
         };
-        // Nouvelle variable pour la triche
-        let forcedQuadCard = null;
-        // Compteur pour l'alignement automatique
-        let alignmentCounter = 0;
-        // Déclenchement de l'alignement automatique entre 500 et 1000 tirages
-        let alignmentTrigger = Math.floor(Math.random() * 501) + 500; // Entre 500 et 1000
 
-        // Fonctionnalité de déplacement du panneau
-        function makePanelDraggable(panel) {
-            let pos1 = 0, pos2 = 0, pos3 = 0, pos4 = 0;
+        // Fonction pour sauvegarder les données du jeu
+        function saveGameData() {
+            const gameData = {
+                attempts: attempts,
+                wins: wins,
+                dropPool: dropPool,
+                dropCounter: dropCounter,
+                alignmentCounter: alignmentCounter,
+                lastAlignmentCard: lastAlignmentCard,
+                quantities: quantities
+            };
             
-            panel.onmousedown = dragMouseDown;
+            localStorage.setItem('cardGameSave', JSON.stringify(gameData));
+            console.log('Sauvegarde effectuée:', gameData);
             
-            function dragMouseDown(e) {
-                e = e || window.event;
-                // Empêcher le drag si on clique sur un bouton ou un select
-                if (e.target.tagName === 'BUTTON' || e.target.tagName === 'SELECT' || e.target.tagName === 'OPTION') {
-                    return;
+            // Afficher l'indicateur de sauvegarde
+            showSaveIndicator();
+        }
+
+        // Fonction pour charger les données du jeu
+        function loadGameData() {
+            const savedData = localStorage.getItem('cardGameSave');
+            
+            if (savedData) {
+                try {
+                    const gameData = JSON.parse(savedData);
+                    
+                    attempts = gameData.attempts || 0;
+                    wins = gameData.wins || 0;
+                    dropPool = gameData.dropPool || 0;
+                    dropCounter = gameData.dropCounter || 0;
+                    alignmentCounter = gameData.alignmentCounter || 0;
+                    lastAlignmentCard = gameData.lastAlignmentCard || null;
+                    quantities = gameData.quantities || {
+                        bronze: 1,
+                        silver: 1,
+                        gold: 1
+                    };
+                    
+                    console.log('Données chargées:', gameData);
+                    return true;
+                } catch (error) {
+                    console.error('Erreur lors du chargement des données:', error);
+                    return false;
                 }
-                e.preventDefault();
-                // Obtenir la position du curseur au démarrage
-                pos3 = e.clientX;
-                pos4 = e.clientY;
-                document.onmouseup = closeDragElement;
-                // Appeler une fonction chaque fois que le curseur se déplace
-                document.onmousemove = elementDrag;
             }
-            
-            function elementDrag(e) {
-                e = e || window.event;
-                e.preventDefault();
-                // Calculer la nouvelle position du curseur
-                pos1 = pos3 - e.clientX;
-                pos2 = pos4 - e.clientY;
-                pos3 = e.clientX;
-                pos4 = e.clientY;
-                // Définir la nouvelle position de l'élément
-                panel.style.top = (panel.offsetTop - pos2) + "px";
-                panel.style.left = (panel.offsetLeft - pos1) + "px";
-                panel.style.right = "auto";
-            }
-            
-            function closeDragElement() {
-                // Arrêter le déplacement lorsque le bouton de la souris est relâché
-                document.onmouseup = null;
-                document.onmousemove = null;
-            }
+            return false;
         }
 
-        // Fonction pour basculer l'affichage du panneau (réduire/agrandir)
-        function toggleCheatPanel() {
-            const panel = document.getElementById('cheatPanel');
-            const btn = panel.querySelector('.collapse-btn');
+        // Fonction pour afficher l'indicateur de sauvegarde
+        function showSaveIndicator() {
+            const indicator = document.getElementById('saveIndicator');
+            indicator.classList.remove('show');
+            void indicator.offsetWidth; // Réinitialise l'animation
+            indicator.classList.add('show');
+        }
+
+        // Fonction pour sauvegarde manuelle
+        function manualSave() {
+            saveGameData();
+        }
+
+        // Fonction pour mettre à jour l'affichage du pool de drop
+        function updateDropPoolDisplay() {
+            document.getElementById('dropPoolValue').textContent = `${dropPool} pièces`;
             
-            if (panel.classList.contains('collapsed')) {
-                panel.classList.remove('collapsed');
-                btn.textContent = '−';
+            if (dropPool > 0) {
+                document.getElementById('dropPoolInfo').textContent = `Chance de gagner ${dropPool} pièces`;
             } else {
-                panel.classList.add('collapsed');
-                btn.textContent = '+';
+                document.getElementById('dropPoolInfo').textContent = `Chance de gagner des pièces`;
             }
         }
 
-        // Fonction pour remplir le sélecteur de cartes pour la triche
-        function populateCardSelector() {
-            const select = document.getElementById('alignedCardSelect');
-            select.innerHTML = '';
-            for (let i = 1; i <= TOTAL_CARD_TYPES; i++) {
-                const option = document.createElement('option');
-                option.value = i;
-                option.textContent = `Carte ${i}${RARE_CARDS.includes(i) ? ' (RARE)' : ''}`;
-                select.appendChild(option);
-            }
-        }
-
-        // Fonction pour définir la carte à forcer
-        function setForcedQuad() {
-            const select = document.getElementById('alignedCardSelect');
-            forcedQuadCard = parseInt(select.value);
-            const statusDiv = document.getElementById('cheatStatus');
-            statusDiv.textContent = `Carré forcé au prochain tirage : Carte ${forcedQuadCard}${RARE_CARDS.includes(forcedQuadCard) ? ' (RARE)' : ''}`;
-            statusDiv.classList.add('active');
+        // Fonction pour mettre à jour l'affichage du compteur d'alignement
+        function updateAlignmentCounterDisplay() {
+            const remaining = alignmentThreshold - alignmentCounter;
             
-            // Masquer le message après 5 secondes
+            // Cacher la valeur exacte aux utilisateurs
+            if (remaining <= 100) {
+                document.getElementById('alignmentCounterValue').textContent = `${remaining}`;
+            } else {
+                document.getElementById('alignmentCounterValue').textContent = `?`;
+            }
+            
+            if (remaining <= 0) {
+                document.getElementById('alignmentCounterInfo').textContent = `BONUS DISPONIBLE !`;
+            } else if (remaining <= 100) {
+                document.getElementById('alignmentCounterInfo').textContent = `Prochain bonus proche`;
+            } else {
+                document.getElementById('alignmentCounterInfo').textContent = `Prochain bonus`;
+            }
+        }
+
+        // Fonction pour mettre à jour l'affichage du dernier alignement
+        function updateLastAlignmentDisplay() {
+            if (lastAlignmentCard) {
+                document.getElementById('lastAlignmentValue').textContent = `Carte ${lastAlignmentCard}`;
+                document.getElementById('lastAlignmentInfo').textContent = `Bonus spécial activé`;
+            } else {
+                document.getElementById('lastAlignmentValue').textContent = `Aucun`;
+                document.getElementById('lastAlignmentInfo').textContent = `Bonus spécial activé`;
+            }
+        }
+
+        // Fonction pour gérer le système de drop
+        function handleDropSystem() {
+            // Incrémenter le compteur de drop
+            dropCounter++;
+            
+            // Ajouter 1 pièce au pool tous les 10 tours
+            if (dropCounter % 10 === 0) {
+                dropPool += 1;
+                updateDropPoolDisplay();
+            }
+            
+            // Chance de 1 sur 2500 de gagner les pièces du pool
+            if (dropPool > 0 && Math.random() < 1/2500) {
+                const coinsWon = dropPool;
+                
+                // Afficher l'animation de drop
+                showDropAnimation(coinsWon);
+                
+                // Réinitialiser le pool
+                dropPool = 0;
+                updateDropPoolDisplay();
+                
+                // Sauvegarder après un drop gagné
+                saveGameData();
+                
+                return true;
+            }
+            
+            return false;
+        }
+
+        // Fonction pour afficher l'animation de drop
+        function showDropAnimation(coinsWon) {
+            const dropAnimation = document.createElement('div');
+            dropAnimation.className = 'drop-animation';
+            
+            dropAnimation.innerHTML = `
+                <div class="drop-popup">
+                    <div class="drop-popup-icon">
+                        <img src="https://i.ibb.co/7JsBRrCn/IMG-5885.png" alt="Pièces" style="width: 80px; height: 80px;">
+                    </div>
+                    <div class="drop-popup-title">DROP GAGNÉ !</div>
+                    <div class="drop-popup-description">Vous avez remporté ${coinsWon} pièces du pool de drop !</div>
+                    <button class="drop-close">CONTINUER</button>
+                </div>
+            `;
+            
+            document.body.appendChild(dropAnimation);
+            
+            const closeButton = dropAnimation.querySelector('.drop-close');
+            closeButton.addEventListener('click', () => {
+                document.body.removeChild(dropAnimation);
+            });
+            
             setTimeout(() => {
-                statusDiv.classList.remove('active');
+                if (document.body.contains(dropAnimation)) {
+                    document.body.removeChild(dropAnimation);
+                }
             }, 5000);
         }
 
-        // Fonction pour l'alignement automatique
-        function checkForAutomaticAlignment() {
+        // Fonction pour gérer l'alignement automatique
+        function handleAlignmentSystem() {
+            // Incrémenter le compteur d'alignement
             alignmentCounter++;
+            updateAlignmentCounterDisplay();
             
-            if (alignmentCounter >= alignmentTrigger) {
-                // Réinitialiser le compteur et définir un nouveau déclenchement aléatoire
+            // Vérifier si on a atteint le seuil d'alignement
+            if (alignmentCounter >= alignmentThreshold) {
+                // Réinitialiser le compteur
                 alignmentCounter = 0;
-                alignmentTrigger = Math.floor(Math.random() * 501) + 500; // Entre 500 et 1000
+                updateAlignmentCounterDisplay();
                 
-                // Choisir une carte aléatoire parmi les cartes d'alignement
-                const randomIndex = Math.floor(Math.random() * ALIGNMENT_CARDS.length);
-                const selectedCard = ALIGNMENT_CARDS[randomIndex];
+                // Choisir une carte au hasard parmi celles qui peuvent s'aligner
+                lastAlignmentCard = alignmentCards[Math.floor(Math.random() * alignmentCards.length)];
+                updateLastAlignmentDisplay();
                 
-                // Activer l'alignement automatique
-                forcedQuadCard = selectedCard;
+                // Sauvegarder après un alignement
+                saveGameData();
                 
-                // Afficher une notification
-                const statusDiv = document.getElementById('cheatStatus');
-                statusDiv.textContent = `✨ ALIGNEMENT AUTOMATIQUE ACTIVÉ ! Carré forcé : Carte ${selectedCard}`;
-                statusDiv.classList.add('active');
-                
-                // Masquer le message après 7 secondes
-                setTimeout(() => {
-                    statusDiv.classList.remove('active');
-                }, 7000);
-                
-                console.log(`Alignement automatique activé! Carte ${selectedCard} sera forcée au prochain tirage. Prochain alignement dans ${alignmentTrigger} tirages.`);
+                // Retourner la carte alignée
+                return lastAlignmentCard;
             }
+            
+            return null;
         }
 
         function selectQuantity(btn, boosterType, quantity) {
@@ -1180,58 +1165,72 @@
             parent.querySelectorAll('.quantity-btn').forEach(b => b.classList.remove('active'));
             btn.classList.add('active');
             quantities[boosterType] = quantity;
+            
+            // Sauvegarder après changement de quantité
+            saveGameData();
         }
 
         function drawCards(count, boosterType) {
             const cards = [];
-            const rareChance = rareCardChances[boosterType];
+            const quadChance = boosterChances[boosterType];
             
-            // La triche s'applique au premier tirage, quelle que soit la quantité sélectionnée
-            let currentForcedQuad = null;
-
-            if (forcedQuadCard !== null) {
-                currentForcedQuad = forcedQuadCard;
-                // Réinitialiser après l'utilisation
-                forcedQuadCard = null;
-                document.getElementById('cheatStatus').classList.remove('active');
-            }
+            // Vérifier si on doit forcer un carré selon la probabilité du booster
+            const forceQuad = Math.random() < quadChance;
             
-            if (currentForcedQuad) {
-                // Forcer un carré de la carte sélectionnée
+            // Vérifier si une carte doit s'aligner automatiquement
+            const alignmentCard = handleAlignmentSystem();
+            let hasAlignment = false;
+            
+            if (forceQuad) {
+                // Forcer un carré (4 cartes identiques)
+                const quadCard = Math.floor(Math.random() * TOTAL_CARD_TYPES) + 1;
                 
                 // Ajouter 4 cartes identiques
                 for (let i = 0; i < 4; i++) {
-                    cards.push(currentForcedQuad);
+                    cards.push(quadCard);
                 }
                 
                 // Ajouter le reste des cartes aléatoirement
                 for (let i = 4; i < count; i++) {
-                    cards.push(drawSingleCard(rareChance));
+                    const cardNum = Math.floor(Math.random() * TOTAL_CARD_TYPES) + 1;
+                    cards.push(cardNum);
                 }
                 
                 // Mélanger les cartes
-                return shuffleArray(cards);
-            } else {
-                // Tirage normal
-                for (let i = 0; i < count; i++) {
-                    cards.push(drawSingleCard(rareChance));
+                return { cards: shuffleArray(cards), alignment: null };
+            } else if (alignmentCard) {
+                // Une carte s'aligne automatiquement
+                hasAlignment = true;
+                
+                // Ajouter 4 cartes identiques (la carte alignée)
+                for (let i = 0; i < 4; i++) {
+                    cards.push(alignmentCard);
                 }
-                return cards;
-            }
-        }
-
-        function drawSingleCard(rareChance) {
-            // Déterminer si on tire une carte rare
-            if (Math.random() < rareChance) {
-                // Tirer une carte rare
-                return RARE_CARDS[Math.floor(Math.random() * RARE_CARDS.length)];
+                
+                // Ajouter le reste des cartes aléatoirement
+                for (let i = 4; i < count; i++) {
+                    const cardNum = Math.floor(Math.random() * TOTAL_CARD_TYPES) + 1;
+                    cards.push(cardNum);
+                }
+                
+                // Mélanger les cartes
+                return { cards: shuffleArray(cards), alignment: alignmentCard };
             } else {
-                // Tirer une carte normale (en évitant les cartes rares)
-                let cardNum;
-                do {
-                    cardNum = Math.floor(Math.random() * TOTAL_CARD_TYPES) + 1;
-                } while (RARE_CARDS.includes(cardNum));
-                return cardNum;
+                // Tirage normal - très peu de chance d'obtenir un carré naturellement
+                for (let i = 0; i < count; i++) {
+                    const cardNum = Math.floor(Math.random() * TOTAL_CARD_TYPES) + 1;
+                    cards.push(cardNum);
+                }
+                
+                // Vérifier si on a accidentellement obtenu un carré
+                const hasQuad = checkForQuad(cards);
+                
+                // Si on a un carré par accident, on refait le tirage pour éviter cela
+                if (hasQuad) {
+                    return drawCards(count, boosterType);
+                }
+                
+                return { cards, alignment: null };
             }
         }
 
@@ -1258,27 +1257,6 @@
             return null;
         }
 
-        function updateLastQuad(cardNum) {
-            lastQuadCard = cardNum;
-            const lastQuadImage = document.getElementById('lastQuadImage');
-            const lastQuadInfo = document.getElementById('lastQuadInfo');
-            
-            if (cardNum) {
-                lastQuadImage.innerHTML = `<img src="${cardImages[cardNum]}" alt="Carte ${cardNum}" class="last-quad-image">`;
-                lastQuadInfo.textContent = `Carte ${cardNum}`;
-                
-                if (RARE_CARDS.includes(cardNum)) {
-                    lastQuadInfo.textContent += ' (RARE)';
-                    lastQuadInfo.style.color = '#ff00ff';
-                } else {
-                    lastQuadInfo.style.color = '#ffd700';
-                }
-            } else {
-                lastQuadImage.innerHTML = '<div class="no-quad">Aucun carré obtenu</div>';
-                lastQuadInfo.textContent = '';
-            }
-        }
-
         function openBooster(cardCount, boosterName) {
             const boosterType = boosterName.toLowerCase();
             const quantity = quantities[boosterType] || 1;
@@ -1286,59 +1264,78 @@
             if (quantity === 1) {
                 // Tirage simple - affiche les cartes
                 attempts++;
-                const cards = drawCards(cardCount, boosterType); // drawCards gère la triche
+                
+                // Gérer le système de drop
+                const dropWon = handleDropSystem();
+                
+                const result = drawCards(cardCount, boosterType);
+                const cards = result.cards;
+                const alignmentCard = result.alignment;
                 const quadCard = checkForQuad(cards);
                 
-                if (quadCard) {
+                if (quadCard || alignmentCard) {
                     wins++;
-                    updateLastQuad(quadCard);
                 }
                 
                 updateStats();
-                displaySingleDraw(cards, quadCard, boosterName);
-                
-                // Vérifier l'alignement automatique après chaque tirage
-                checkForAutomaticAlignment();
+                // Sauvegarder après un tirage
+                saveGameData();
+                // Passer l'information du drop et de l'alignement à l'affichage
+                displaySingleDraw(cards, quadCard, boosterName, dropWon, alignmentCard);
             } else {
                 // Tirages multiples - affiche tous les tirages
                 let totalWins = 0;
                 let allDraws = [];
-                let lastQuad = null;
+                let dropWon = false;
+                let alignmentWon = false;
                 
                 for (let i = 0; i < quantity; i++) {
                     attempts++;
-                    // drawCards gérera forcedQuadCard pour le premier tirage (i=0)
-                    const cards = drawCards(cardCount, boosterType); 
-                    const quadCard = checkForQuad(cards);
                     
-                    if (quadCard) {
-                        wins++;
-                        totalWins++;
-                        lastQuad = quadCard;
+                    // Gérer le système de drop (seulement une fois par lot de tirages)
+                    if (!dropWon) {
+                        dropWon = handleDropSystem();
                     }
                     
-                    allDraws.push({ cards, quadCard });
+                    const result = drawCards(cardCount, boosterType);
+                    const cards = result.cards;
+                    const alignmentCard = result.alignment;
+                    const quadCard = checkForQuad(cards);
                     
-                    // Vérifier l'alignement automatique après chaque tirage
-                    checkForAutomaticAlignment();
-                }
-                
-                if (lastQuad) {
-                    updateLastQuad(lastQuad);
+                    if (quadCard || alignmentCard) {
+                        wins++;
+                        totalWins++;
+                    }
+                    
+                    allDraws.push({ cards, quadCard, alignmentCard });
+                    
+                    // Marquer si un alignement a eu lieu
+                    if (alignmentCard) {
+                        alignmentWon = true;
+                    }
                 }
                 
                 updateStats();
-                displayMultipleDraws(quantity, totalWins, allDraws, boosterName);
+                // Sauvegarder après des tirages multiples
+                saveGameData();
+                // Passer l'information du drop et de l'alignement à l'affichage
+                displayMultipleDraws(quantity, totalWins, allDraws, boosterName, dropWon, alignmentWon);
             }
         }
 
-        function displaySingleDraw(cards, quadCard, boosterName) {
+        function displaySingleDraw(cards, quadCard, boosterName, dropWon, alignmentCard) {
             const container = document.getElementById('cardsContainer');
             const resultMessage = document.getElementById('resultMessage');
             container.innerHTML = '';
 
             if (quadCard) {
                 resultMessage.textContent = `CARRÉ GAGNÉ !`;
+                resultMessage.className = 'result-message win';
+            } else if (alignmentCard) {
+                resultMessage.textContent = `BONUS SPÉCIAL !`;
+                resultMessage.className = 'result-message win';
+            } else if (dropWon) {
+                resultMessage.textContent = `DROP GAGNÉ !`;
                 resultMessage.className = 'result-message win';
             } else {
                 resultMessage.textContent = `Pas de carré cette fois...`;
@@ -1354,13 +1351,8 @@
                 setTimeout(() => {
                     const cardDiv = document.createElement('div');
                     cardDiv.className = 'card';
-                    
-                    if (quadCard === cardNum) {
+                    if (quadCard === cardNum || alignmentCard === cardNum) {
                         cardDiv.classList.add('is-quad');
-                    }
-                    
-                    if (RARE_CARDS.includes(cardNum)) {
-                        cardDiv.classList.add('is-rare');
                     }
                     
                     cardDiv.innerHTML = `
@@ -1374,13 +1366,19 @@
             document.getElementById('cardsReveal').classList.add('active');
         }
 
-        function displayMultipleDraws(quantity, totalWins, allDraws, boosterName) {
+        function displayMultipleDraws(quantity, totalWins, allDraws, boosterName, dropWon, alignmentWon) {
             const container = document.getElementById('cardsContainer');
             const resultMessage = document.getElementById('resultMessage');
             container.innerHTML = '';
 
             if (totalWins > 0) {
                 resultMessage.textContent = `🎉 ${totalWins} CARRÉ${totalWins > 1 ? 'S' : ''} sur ${quantity} tirages !`;
+                resultMessage.className = 'result-message win';
+            } else if (dropWon) {
+                resultMessage.textContent = `DROP GAGNÉ sur ${quantity} tirages !`;
+                resultMessage.className = 'result-message win';
+            } else if (alignmentWon) {
+                resultMessage.textContent = `BONUS SPÉCIAL sur ${quantity} tirages !`;
                 resultMessage.className = 'result-message win';
             } else {
                 resultMessage.textContent = `Pas de carré sur ${quantity} tirages...`;
@@ -1412,8 +1410,10 @@
                     ❌ Échecs: <strong>${quantity - totalWins}</strong>
                 </div>
                 <div style="color: #ffd700;">
-                    📈 Réussite: <strong>${((totalWins / quantity) * 100).toFixed(1)}%</strong>
+                    📈 Réussite: <strong>${((totalWins / quantity) * 100).toFixed(6)}%</strong>
                 </div>
+                ${dropWon ? '<div style="color: #f39c12;">💰 DROP: <strong>GAGNÉ</strong></div>' : ''}
+                ${alignmentWon ? '<div style="color: #9b59b6;">✨ BONUS: <strong>GAGNÉ</strong></div>' : ''}
             `;
             
             container.appendChild(summaryDiv);
@@ -1434,7 +1434,7 @@
                         background: rgba(0, 0, 0, 0.6);
                         padding: 20px;
                         border-radius: 15px;
-                        border: 2px solid ${draw.quadCard ? 'rgba(255, 215, 0, 0.5)' : 'rgba(255, 255, 255, 0.2)'};
+                        border: 2px solid ${draw.quadCard || draw.alignmentCard ? 'rgba(255, 215, 0, 0.5)' : 'rgba(255, 255, 255, 0.2)'};
                         backdrop-filter: blur(5px);
                     `;
 
@@ -1443,10 +1443,18 @@
                         font-size: 1.3em;
                         font-weight: bold;
                         margin-bottom: 15px;
-                        color: ${draw.quadCard ? '#ffd700' : '#fff'};
+                        color: ${draw.quadCard || draw.alignmentCard ? '#ffd700' : '#fff'};
                         text-align: center;
                     `;
-                    drawTitle.textContent = draw.quadCard ? `🏆 Tirage #${drawIndex + 1} - CARRÉ !` : `Tirage #${drawIndex + 1}`;
+                    
+                    let titleText = `Tirage #${drawIndex + 1}`;
+                    if (draw.quadCard) {
+                        titleText = `🏆 Tirage #${drawIndex + 1} - CARRÉ !`;
+                    } else if (draw.alignmentCard) {
+                        titleText = `✨ Tirage #${drawIndex + 1} - BONUS SPÉCIAL !`;
+                    }
+                    
+                    drawTitle.textContent = titleText;
                     drawDiv.appendChild(drawTitle);
 
                     const cardsRow = document.createElement('div');
@@ -1466,12 +1474,8 @@
                         setTimeout(() => {
                             const cardDiv = document.createElement('div');
                             cardDiv.className = 'card';
-                            if (draw.quadCard === cardNum) {
+                            if (draw.quadCard === cardNum || draw.alignmentCard === cardNum) {
                                 cardDiv.classList.add('is-quad');
-                            }
-                            
-                            if (RARE_CARDS.includes(cardNum)) {
-                                cardDiv.classList.add('is-rare');
                             }
                             
                             cardDiv.innerHTML = `
@@ -1498,7 +1502,7 @@
         function updateStats() {
             document.getElementById('attempts').textContent = attempts;
             document.getElementById('wins').textContent = wins;
-            const winRate = attempts > 0 ? ((wins / attempts) * 100).toFixed(1) : 0;
+            const winRate = attempts > 0 ? ((wins / attempts) * 100).toFixed(6) : 0;
             document.getElementById('winRate').textContent = winRate + '%';
         }
 
@@ -1510,29 +1514,52 @@
                 const cardDiv = document.createElement('div');
                 cardDiv.className = 'collection-card';
                 
-                if (RARE_CARDS.includes(i)) {
-                    cardDiv.classList.add('rare');
-                }
-                
                 cardDiv.innerHTML = `
-                    ${RARE_CARDS.includes(i) ? '<div class="rare-indicator">RARE</div>' : ''}
                     <img src="${cardImages[i]}" alt="Carte ${i}">
-                    <div class="card-label ${RARE_CARDS.includes(i) ? 'rare' : ''}">Carte ${i}</div>
+                    <div class="card-label">Carte ${i}</div>
                 `;
                 
                 grid.appendChild(cardDiv);
             }
         }
 
-        // Initialisation
-        updateStats();
-        displayAllCards();
-        updateLastQuad(null);
-        populateCardSelector(); // Remplir le sélecteur au chargement
-        
-        // Rendre le panneau déplaçable
-        const cheatPanel = document.getElementById('cheatPanel');
-        makePanelDraggable(cheatPanel);
+        // Initialisation du jeu
+        function initGame() {
+            // Charger les données sauvegardées
+            const dataLoaded = loadGameData();
+            
+            // Initialiser l'affichage
+            updateDropPoolDisplay();
+            updateAlignmentCounterDisplay();
+            updateLastAlignmentDisplay();
+            updateStats();
+            displayAllCards();
+            
+            // Restaurer les sélections de quantité
+            if (dataLoaded) {
+                // Restaurer les boutons de quantité active pour le booster bronze
+                const bronzeQuantityBtns = document.querySelectorAll('.booster.bronze .quantity-btn');
+                bronzeQuantityBtns.forEach(btn => {
+                    const quantity = parseInt(btn.textContent);
+                    if (quantity === quantities.bronze) {
+                        btn.classList.add('active');
+                    } else {
+                        btn.classList.remove('active');
+                    }
+                });
+            }
+            
+            // Sauvegarde automatique toutes les 30 secondes
+            setInterval(saveGameData, 30000);
+            
+            // Sauvegarde automatique lors de la fermeture de la page
+            window.addEventListener('beforeunload', saveGameData);
+            
+            console.log('Jeu initialisé avec sauvegarde automatique');
+        }
+
+        // Démarrer le jeu
+        initGame();
     </script>
 </body>
 </html>
