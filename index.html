@@ -1,0 +1,1538 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jeu de Collection de Cartes</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: url('https://img.freepik.com/photos-gratuite/abeille-style-fantastique-dans-nature_23-2151176547.jpg?semt=ais_hybrid&w=740') no-repeat center center fixed;
+            background-size: cover;
+            min-height: 100vh;
+            padding: 20px;
+            color: #fff;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.4);
+            z-index: -1;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            background: rgba(0, 0, 0, 0.7);
+            padding: 20px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            position: relative;
+            border: 2px solid rgba(255, 215, 0, 0.3);
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, #ffd700, #ff6b9d, #c44569, #667eea, #ffd700);
+            border-radius: 22px;
+            z-index: -1;
+            animation: borderGlow 3s linear infinite;
+        }
+
+        @keyframes borderGlow {
+            0% { filter: hue-rotate(0deg); }
+            100% { filter: hue-rotate(360deg); }
+        }
+
+        h1 {
+            font-size: 2.5em;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+
+        .stat-box {
+            background: linear-gradient(45deg, #ff6b9d, #c44569);
+            padding: 15px 30px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .stat-box h3 {
+            font-size: 0.9em;
+            opacity: 0.9;
+            margin-bottom: 5px;
+        }
+
+        .stat-box .value {
+            font-size: 1.8em;
+            font-weight: bold;
+        }
+
+        .boosters-container {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 40px 0;
+            flex-wrap: wrap;
+        }
+
+        .boosters {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .booster {
+            background: rgba(0, 0, 0, 0.7);
+            border-radius: 15px;
+            padding: 25px;
+            min-width: 200px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            border: 3px solid rgba(255,255,255,0.3);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .booster::before {
+            content: '';
+            position: absolute;
+            top: -3px;
+            left: -3px;
+            right: -3px;
+            bottom: -3px;
+            border-radius: 17px;
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .booster.bronze::before {
+            background: linear-gradient(45deg, #cd7f32, #e5a962);
+            animation: bronzeGlow 2s linear infinite;
+        }
+
+        .booster.silver::before {
+            background: linear-gradient(45deg, #c0c0c0, #e8e8e8);
+            animation: silverGlow 2s linear infinite;
+        }
+
+        .booster.gold::before {
+            background: linear-gradient(45deg, #ffd700, #ffed4e);
+            animation: goldGlow 2s linear infinite;
+        }
+
+        @keyframes bronzeGlow {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 0.8; }
+        }
+
+        @keyframes silverGlow {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 0.8; }
+        }
+
+        @keyframes goldGlow {
+            0%, 100% { opacity: 0.6; }
+            50% { opacity: 1; }
+        }
+
+        .booster:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.5);
+        }
+
+        .booster:hover::before {
+            opacity: 1;
+        }
+
+        .booster h2 {
+            margin-bottom: 10px;
+            font-size: 1.5em;
+        }
+
+        .booster-image {
+            width: 80px;
+            height: 80px;
+            margin: 10px auto;
+            border-radius: 10px;
+            object-fit: contain;
+        }
+
+        .booster .info {
+            opacity: 0.9;
+            margin: 10px 0;
+        }
+
+        .booster .chance {
+            color: #ffd700;
+            font-weight: bold;
+            margin: 5px 0;
+        }
+
+        .booster button {
+            background: linear-gradient(45deg, #ff6b9d, #c44569);
+            color: white;
+            border: none;
+            padding: 15px 35px;
+            border-radius: 25px;
+            font-size: 1.2em;
+            cursor: pointer;
+            margin-top: 15px;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .booster button:hover {
+            transform: scale(1.1) translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
+            background: linear-gradient(45deg, #feca57, #ff6b9d);
+        }
+
+        .booster button:active {
+            transform: scale(0.98);
+        }
+
+        .quantity-selector {
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+            margin: 15px 0 10px 0;
+            flex-wrap: wrap;
+        }
+
+        .quantity-btn {
+            background: rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.6);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            padding: 8px 15px;
+            border-radius: 12px;
+            font-size: 0.9em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+        }
+
+        .quantity-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .quantity-btn.active {
+            background: linear-gradient(45deg, #10ac84, #1dd1a1);
+            color: white;
+            border-color: #10ac84;
+            box-shadow: 0 4px 15px rgba(16, 172, 132, 0.4);
+        }
+
+        .last-quad {
+            background: rgba(0, 0, 0, 0.7);
+            border-radius: 15px;
+            padding: 25px;
+            min-width: 200px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            border: 3px solid rgba(255, 215, 0, 0.5);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .last-quad::before {
+            content: '';
+            position: absolute;
+            top: -3px;
+            left: -3px;
+            right: -3px;
+            bottom: -3px;
+            background: linear-gradient(45deg, #ffd700, #ffed4e, #feca57, #ffd700);
+            border-radius: 17px;
+            z-index: -1;
+            animation: quadGlow 1.5s ease-in-out infinite alternate;
+        }
+
+        .last-quad h2 {
+            margin-bottom: 15px;
+            font-size: 1.5em;
+            color: #ffd700;
+        }
+
+        .last-quad-image {
+            width: 120px;
+            height: 120px;
+            border-radius: 10px;
+            object-fit: contain;
+            margin-bottom: 15px;
+            border: 3px solid rgba(255, 215, 0, 0.5);
+        }
+
+        .last-quad .card-info {
+            font-size: 1.1em;
+            color: #ffd700;
+            font-weight: bold;
+        }
+
+        .last-quad .no-quad {
+            font-size: 1.1em;
+            color: rgba(255, 255, 255, 0.7);
+            font-style: italic;
+        }
+
+        .cards-reveal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.95);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            padding: 20px;
+            backdrop-filter: blur(10px);
+        }
+
+        .cards-reveal.active {
+            display: flex;
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .reveal-content {
+            text-align: center;
+            max-width: 95%;
+        }
+
+        .result-message {
+            font-size: 3em;
+            font-weight: bold;
+            margin-bottom: 30px;
+            text-shadow: 0 3px 10px rgba(0,0,0,0.5);
+        }
+
+        .result-message.win {
+            color: #ffd700;
+            animation: winPulse 1s ease-in-out infinite;
+        }
+
+        .result-message.lose {
+            color: #ff6b9d;
+        }
+
+        @keyframes winPulse {
+            0%, 100% { transform: scale(1); text-shadow: 0 0 20px #ffd700; }
+            50% { transform: scale(1.05); text-shadow: 0 0 40px #ffd700; }
+        }
+
+        .cards-container {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+            animation: revealCards 0.5s ease-out;
+            max-height: 60vh;
+            overflow-y: auto;
+            padding: 20px;
+        }
+
+        @keyframes revealCards {
+            from {
+                opacity: 0;
+                transform: scale(0.8) translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        .card {
+            width: 200px;
+            height: 280px;
+            background: #1a1a2e;
+            border-radius: 15px;
+            border: 4px solid #ffd700;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 8px;
+            animation: cardFlip 0.6s ease-out;
+            position: relative;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.6);
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: -4px;
+            left: -4px;
+            right: -4px;
+            bottom: -4px;
+            background: linear-gradient(45deg, #ffd700, #ff6b9d, #c44569, #667eea, #ffd700);
+            border-radius: 17px;
+            z-index: -1;
+            animation: cardBorderGlow 3s linear infinite;
+        }
+
+        @keyframes cardBorderGlow {
+            0% { filter: hue-rotate(0deg); }
+            100% { filter: hue-rotate(360deg); }
+        }
+
+        @keyframes cardFlip {
+            0% {
+                transform: rotateY(180deg);
+            }
+            100% {
+                transform: rotateY(0deg);
+            }
+        }
+
+        .card img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            border-radius: 10px;
+            padding: 5px;
+        }
+
+        .card.is-quad {
+            border-color: #fff;
+            animation: pulse 1s infinite, cardFlip 0.6s ease-out;
+        }
+
+        .card.is-quad::before {
+            background: linear-gradient(45deg, #ffd700, #ffed4e, #feca57, #ffd700);
+            animation: quadGlow 1.5s ease-in-out infinite alternate;
+        }
+
+        @keyframes quadGlow {
+            0% { filter: brightness(1) hue-rotate(0deg); }
+            100% { filter: brightness(1.3) hue-rotate(20deg); }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                box-shadow: 0 0 30px #ffd700, 0 0 60px #ffd700;
+                transform: scale(1);
+            }
+            50% {
+                box-shadow: 0 0 50px #ffd700, 0 0 100px #ffd700;
+                transform: scale(1.05);
+            }
+        }
+
+        .card.is-rare {
+            border-color: #ff00ff;
+            animation: rarePulse 2s infinite, cardFlip 0.6s ease-out;
+        }
+
+        .card.is-rare::before {
+            background: linear-gradient(45deg, #ff00ff, #ff1493, #8a2be2, #ff00ff);
+            animation: rareGlow 2s linear infinite;
+        }
+
+        @keyframes rareGlow {
+            0% { filter: hue-rotate(0deg); }
+            100% { filter: hue-rotate(360deg); }
+        }
+
+        @keyframes rarePulse {
+            0%, 100% {
+                box-shadow: 0 0 30px #ff00ff, 0 0 60px #ff00ff;
+                transform: scale(1);
+            }
+            50% {
+                box-shadow: 0 0 50px #ff00ff, 0 0 100px #ff00ff;
+                transform: scale(1.05);
+            }
+        }
+
+        .card-count {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            background: rgba(0,0,0,0.8);
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.9em;
+            font-weight: bold;
+            border: 2px solid rgba(255,255,255,0.3);
+        }
+
+        .close-reveal {
+            position: fixed;
+            top: 30px;
+            right: 30px;
+            background: linear-gradient(45deg, #ff6b9d, #c44569);
+            color: white;
+            border: 3px solid #fff;
+            padding: 15px 30px;
+            border-radius: 25px;
+            font-size: 1.2em;
+            cursor: pointer;
+            font-weight: bold;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.5);
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            z-index: 1001;
+        }
+
+        .close-reveal:hover {
+            transform: scale(1.1) translateY(-2px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.6);
+            background: linear-gradient(45deg, #feca57, #ff6b9d);
+        }
+
+        /* Styles pour le panneau déplaçable de triche */
+        .cheat-panel {
+            position: fixed;
+            top: 100px;
+            right: 20px;
+            width: 320px;
+            background: rgba(0, 0, 0, 0.85);
+            border: 3px solid #079992;
+            border-radius: 15px;
+            padding: 20px;
+            z-index: 999;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: move;
+        }
+
+        .cheat-panel:hover {
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.7);
+        }
+
+        .cheat-panel.collapsed {
+            height: 50px;
+            overflow: hidden;
+        }
+
+        .cheat-panel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #079992;
+        }
+
+        .cheat-panel h3 {
+            color: #38ada9;
+            font-size: 1.3em;
+            margin: 0;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.3);
+        }
+
+        .cheat-toggle-btn {
+            background: linear-gradient(45deg, #38ada9, #079992);
+            color: white;
+            border: 2px solid #fff;
+            padding: 8px 15px;
+            border-radius: 12px;
+            font-size: 0.9em;
+            cursor: pointer;
+            font-weight: bold;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .cheat-toggle-btn:hover {
+            background: linear-gradient(45deg, #079992, #38ada9);
+            transform: scale(1.05);
+        }
+
+        .collapse-btn {
+            background: transparent;
+            color: #38ada9;
+            border: none;
+            font-size: 1.5em;
+            cursor: pointer;
+            padding: 0 5px;
+            transition: all 0.3s ease;
+        }
+
+        .collapse-btn:hover {
+            color: #fff;
+            transform: scale(1.2);
+        }
+
+        .cheat-content {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .cheat-content label {
+            font-size: 1.1em;
+            font-weight: bold;
+            color: #38ada9;
+            text-align: center;
+        }
+
+        .cheat-content select {
+            padding: 12px;
+            border-radius: 10px;
+            border: 2px solid #079992;
+            background: #1a1a1a;
+            color: white;
+            font-size: 1em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .cheat-content select:hover {
+            border-color: #38ada9;
+            box-shadow: 0 0 10px rgba(56, 173, 169, 0.5);
+        }
+
+        .cheat-content button {
+            background: linear-gradient(45deg, #ff6b9d, #c44569);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 20px;
+            font-size: 1.1em;
+            cursor: pointer;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .cheat-content button:hover {
+            transform: scale(1.05);
+            background: linear-gradient(45deg, #feca57, #ff6b9d);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+        }
+
+        .cheat-status {
+            font-size: 1em;
+            font-weight: bold;
+            color: #ffd700;
+            text-align: center;
+            padding: 10px;
+            background: rgba(255, 215, 0, 0.1);
+            border-radius: 10px;
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            margin-top: 10px;
+            display: none;
+        }
+
+        .cheat-status.active {
+            display: block;
+            animation: statusFadeIn 0.5s ease-out;
+        }
+
+        @keyframes statusFadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 1024px) and (min-width: 769px) {
+            .container {
+                max-width: 95%;
+            }
+
+            .boosters {
+                gap: 15px;
+            }
+
+            .booster {
+                min-width: 180px;
+                padding: 20px;
+            }
+
+            .collection-grid {
+                grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+                gap: 18px;
+            }
+
+            .collection-card img {
+                height: 150px;
+            }
+
+            .stat-box {
+                padding: 12px 25px;
+            }
+
+            .card {
+                width: 180px;
+                height: 252px;
+            }
+
+            .cards-container {
+                gap: 18px;
+                padding: 15px;
+            }
+
+            .last-quad {
+                min-width: 180px;
+                padding: 20px;
+            }
+
+            .last-quad-image {
+                width: 100px;
+                height: 100px;
+            }
+
+            .cheat-panel {
+                width: 300px;
+                right: 15px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .card {
+                width: 150px;
+                height: 210px;
+            }
+
+            .result-message {
+                font-size: 2em;
+            }
+
+            h1 {
+                font-size: 2em;
+            }
+
+            .collection-grid {
+                grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+                gap: 15px;
+            }
+
+            .collection-card img {
+                height: 140px;
+            }
+
+            .boosters-container {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .boosters {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .booster {
+                width: 100%;
+                max-width: 300px;
+            }
+
+            .stat-box {
+                padding: 10px 20px;
+            }
+
+            .stat-box .value {
+                font-size: 1.5em;
+            }
+
+            .close-reveal {
+                top: 15px;
+                right: 15px;
+                padding: 10px 20px;
+                font-size: 1em;
+            }
+
+            .last-quad {
+                width: 100%;
+                max-width: 300px;
+                margin-top: 20px;
+            }
+
+            .last-quad-image {
+                width: 100px;
+                height: 100px;
+            }
+
+            .cheat-panel {
+                width: 280px;
+                right: 10px;
+                top: 80px;
+            }
+        }
+
+        .collection {
+            background: rgba(0, 0, 0, 0.7);
+            border-radius: 20px;
+            padding: 30px;
+            margin-top: 30px;
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 215, 0, 0.3);
+            position: relative;
+        }
+
+        .collection::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, #ffd700, #ff6b9d, #c44569, #667eea, #ffd700);
+            border-radius: 22px;
+            z-index: -1;
+            animation: borderGlow 3s linear infinite;
+        }
+
+        .collection h2 {
+            margin-bottom: 20px;
+            text-align: center;
+            font-size: 2em;
+        }
+
+        .collection-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 20px;
+        }
+
+        .collection-card {
+            background: rgba(0, 0, 0, 0.6);
+            border-radius: 12px;
+            padding: 10px;
+            text-align: center;
+            border: 3px solid rgba(255,255,255,0.3);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(5px);
+        }
+
+        .collection-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            border-color: #ffd700;
+        }
+
+        .collection-card.rare {
+            border-color: #ff00ff;
+            animation: rareBorderGlow 3s infinite;
+        }
+
+        @keyframes rareBorderGlow {
+            0%, 100% { border-color: #ff00ff; box-shadow: 0 0 10px #ff00ff; }
+            50% { border-color: #8a2be2; box-shadow: 0 0 20px #8a2be2; }
+        }
+
+        .collection-card img {
+            width: 100%;
+            height: 160px;
+            object-fit: contain;
+            border-radius: 8px;
+            margin-bottom: 8px;
+            padding: 5px;
+        }
+
+        .collection-card .card-label {
+            font-weight: bold;
+            color: #ffd700;
+        }
+
+        .collection-card .card-label.rare {
+            color: #ff00ff;
+        }
+
+        .rare-indicator {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            background: linear-gradient(45deg, #ff00ff, #8a2be2);
+            color: white;
+            padding: 3px 8px;
+            border-radius: 10px;
+            font-size: 0.7em;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Jeu de Collection de Cartes</h1>
+            <p class="subtitle">Obtiens un carré (4 cartes identiques) en un seul tirage</p>
+            <p class="subtitle">✨ Cartes 13 et 21 sont ultra-rares ! ✨</p>
+        </header>
+
+        <div class="stats">
+            <div class="stat-box">
+                <h3>Tentatives</h3>
+                <div class="value" id="attempts">0</div>
+            </div>
+            <div class="stat-box">
+                <h3>Carrés gagnés</h3>
+                <div class="value" id="wins">0</div>
+            </div>
+            <div class="stat-box">
+                <h3>Taux de réussite</h3>
+                <div class="value" id="winRate">0%</div>
+            </div>
+        </div>
+
+        <div class="boosters-container">
+            <div class="boosters">
+                <div class="booster bronze">
+                    <img src="https://i.ibb.co/7JsBRrCn/IMG-5885.png" alt="Bronze" class="booster-image">
+                    <h2>🥉 Bronze</h2>
+                    <div class="info">4 cartes</div>
+                    <div class="chance">Chance de carré: 0.5%</div>
+                    <div class="quantity-selector">
+                        <button class="quantity-btn active" onclick="selectQuantity(this, 'bronze', 1)">1</button>
+                        <button class="quantity-btn" onclick="selectQuantity(this, 'bronze', 5)">5</button>
+                        <button class="quantity-btn" onclick="selectQuantity(this, 'bronze', 10)">10</button>
+                        <button class="quantity-btn" onclick="selectQuantity(this, 'bronze', 30)">30</button>
+                        <button class="quantity-btn" onclick="selectQuantity(this, 'bronze', 50)">50</button>
+                        <button class="quantity-btn" onclick="selectQuantity(this, 'bronze', 100)">100</button>
+                    </div>
+                    <button onclick="openBooster(4, 'Bronze')">Ouvrir</button>
+                </div>
+                <div class="booster silver">
+                    <img src="https://i.ibb.co/20bnDRgP/IMG-5721.png" alt="Silver" class="booster-image">
+                    <h2>🥈 Silver</h2>
+                    <div class="info">5 cartes</div>
+                    <div class="chance">Chance de carré: 1.5%</div>
+                    <button onclick="openBooster(5, 'Silver')">Ouvrir</button>
+                </div>
+                <div class="booster gold">
+                    <img src="https://i.ibb.co/0pjVfMTt/IMG-6165.png" alt="Gold" class="booster-image">
+                    <h2>🥇 Gold</h2>
+                    <div class="info">7 cartes</div>
+                    <div class="chance">Chance de carré: 4%</div>
+                    <button onclick="openBooster(7, 'Gold')">Ouvrir</button>
+                </div>
+            </div>
+            
+            <div class="last-quad">
+                <h2>🃏 Dernier Carré</h2>
+                <div id="lastQuadImage">
+                    <div class="no-quad">Aucun carré obtenu</div>
+                </div>
+                <div id="lastQuadInfo" class="card-info"></div>
+            </div>
+        </div>
+
+        <div class="collection">
+            <h2>📚 Galerie des 30 Cartes</h2>
+            <div class="collection-grid" id="collectionGrid"></div>
+        </div>
+    </div>
+
+    <div class="cheat-panel" id="cheatPanel">
+        <div class="cheat-panel-header">
+            <h3>✨ Forcer Carré Aligné</h3>
+            <button class="collapse-btn" onclick="toggleCheatPanel()">−</button>
+        </div>
+        <div class="cheat-content">
+            <label for="alignedCardSelect">Carte à forcer au prochain tirage :</label>
+            <select id="alignedCardSelect"></select>
+            <button onclick="setForcedQuad()">Confirmer l'alignement</button>
+            <div id="cheatStatus" class="cheat-status"></div>
+        </div>
+    </div>
+
+    <div class="cards-reveal" id="cardsReveal">
+        <button class="close-reveal" onclick="closeReveal()">Fermer</button>
+        <div class="reveal-content">
+            <div class="result-message" id="resultMessage"></div>
+            <div class="cards-container" id="cardsContainer"></div>
+        </div>
+    </div>
+
+    <script>
+        const TOTAL_CARD_TYPES = 30;
+        // Cartes ultra-rares (13, 21) - la carte 24 a été supprimée
+        const RARE_CARDS = [13, 21];
+        // Cartes pour l'alignement automatique
+        const ALIGNMENT_CARDS = [2, 9, 10, 11, 12, 14, 15, 16, 17, 18, 19, 20, 22, 24, 29, 30];
+        const cardImages = {
+            1: 'https://i.ibb.co/r2kRpBqz/IMG-6174.png',
+            2: 'https://i.ibb.co/TMdW3dZq/IMG-6173.png',
+            3: 'https://i.ibb.co/DgKGdkx4/IMG-6172.png',
+            4: 'https://i.ibb.co/k2tByVgX/IMG-6171.png',
+            5: 'https://i.ibb.co/4RJ0TCYh/IMG-6170.png',
+            6: 'https://i.ibb.co/ymyr0ws7/IMG-6169.png',
+            7: 'https://i.ibb.co/Dg4FYW5L/IMG-6168.png',
+            8: 'https://i.ibb.co/ccJBN1SJ/IMG-6390-Photoroom.png',
+            9: 'https://i.ibb.co/xtnS66YC/IMG-6391-Photoroom.png',
+            10: 'https://i.ibb.co/0pjVfMTt/IMG-6165.png',
+            11: 'https://i.ibb.co/hRtd2JHD/IMG-6164.png',
+            12: 'https://i.ibb.co/TqmtrswT/IMG-5993.png',
+            13: 'https://i.ibb.co/hxXnkQh7/IMG-5861.png',
+            14: 'https://i.ibb.co/gFvdnRtM/IMG-6394-Photoroom.png',
+            15: 'https://i.ibb.co/ZRFjM91q/IMG-5895.png',
+            16: 'https://i.ibb.co/tMrQbLQw/IMG-5948.png',
+            17: 'https://i.ibb.co/tpChkH7K/IMG-7309.png',
+            18: 'https://i.ibb.co/zVFsKGd1/IMG-6397-Photoroom.png',
+            19: 'https://i.ibb.co/Y77Xz10s/IMG-6396-Photoroom.png',
+            20: 'https://i.ibb.co/zhDRD41r/IMG-7313.png',
+            21: 'https://i.ibb.co/DHBNtX7t/IMG-6573.png',
+            22: 'https://i.ibb.co/mrqDQpy4/IMG-6395-Photoroom.png',
+            23: 'https://i.ibb.co/2YpQxB1Y/IMG-6620.png',
+            24: 'https://i.ibb.co/JjxRcYMW/IMG-5901.png',
+            25: 'https://i.ibb.co/j9yGWypN/IMG-6388-Photoroom.png',
+            26: 'https://i.ibb.co/5XXqZ6G4/IMG-6389-Photoroom.png',
+            27: 'https://i.ibb.co/0yVG7Kty/IMG-7312.png',
+            28: 'https://i.ibb.co/FbXjBTNm/IMG-6426-Photoroom.png',
+            29: 'https://i.ibb.co/1t6HnnvW/IMG-6425-Photoroom.png',
+            30: 'https://i.ibb.co/2YcpSjpp/IMG-6424-Photoroom.png'
+        };
+
+        // Probabilités de carré par type de booster (réduites)
+        const boosterChances = {
+            bronze: 0.005,  // 0.5% de chance
+            silver: 0.015,  // 1.5% de chance
+            gold: 0.04      // 4% de chance
+        };
+
+        // Probabilités des cartes rares par booster
+        const rareCardChances = {
+            bronze: 0.002,  // 0.2% de chance par carte
+            silver: 0.005,  // 0.5% de chance par carte
+            gold: 0.01      // 1% de chance par carte
+        };
+
+        let attempts = 0;
+        let wins = 0;
+        let lastQuadCard = null;
+        let quantities = {
+            bronze: 1,
+            silver: 1,
+            gold: 1
+        };
+        // Nouvelle variable pour la triche
+        let forcedQuadCard = null;
+        // Compteur pour l'alignement automatique
+        let alignmentCounter = 0;
+        // Déclenchement de l'alignement automatique entre 500 et 1000 tirages
+        let alignmentTrigger = Math.floor(Math.random() * 501) + 500; // Entre 500 et 1000
+
+        // Fonctionnalité de déplacement du panneau
+        function makePanelDraggable(panel) {
+            let pos1 = 0, pos2 = 0, pos3 = 0, pos4 = 0;
+            
+            panel.onmousedown = dragMouseDown;
+            
+            function dragMouseDown(e) {
+                e = e || window.event;
+                // Empêcher le drag si on clique sur un bouton ou un select
+                if (e.target.tagName === 'BUTTON' || e.target.tagName === 'SELECT' || e.target.tagName === 'OPTION') {
+                    return;
+                }
+                e.preventDefault();
+                // Obtenir la position du curseur au démarrage
+                pos3 = e.clientX;
+                pos4 = e.clientY;
+                document.onmouseup = closeDragElement;
+                // Appeler une fonction chaque fois que le curseur se déplace
+                document.onmousemove = elementDrag;
+            }
+            
+            function elementDrag(e) {
+                e = e || window.event;
+                e.preventDefault();
+                // Calculer la nouvelle position du curseur
+                pos1 = pos3 - e.clientX;
+                pos2 = pos4 - e.clientY;
+                pos3 = e.clientX;
+                pos4 = e.clientY;
+                // Définir la nouvelle position de l'élément
+                panel.style.top = (panel.offsetTop - pos2) + "px";
+                panel.style.left = (panel.offsetLeft - pos1) + "px";
+                panel.style.right = "auto";
+            }
+            
+            function closeDragElement() {
+                // Arrêter le déplacement lorsque le bouton de la souris est relâché
+                document.onmouseup = null;
+                document.onmousemove = null;
+            }
+        }
+
+        // Fonction pour basculer l'affichage du panneau (réduire/agrandir)
+        function toggleCheatPanel() {
+            const panel = document.getElementById('cheatPanel');
+            const btn = panel.querySelector('.collapse-btn');
+            
+            if (panel.classList.contains('collapsed')) {
+                panel.classList.remove('collapsed');
+                btn.textContent = '−';
+            } else {
+                panel.classList.add('collapsed');
+                btn.textContent = '+';
+            }
+        }
+
+        // Fonction pour remplir le sélecteur de cartes pour la triche
+        function populateCardSelector() {
+            const select = document.getElementById('alignedCardSelect');
+            select.innerHTML = '';
+            for (let i = 1; i <= TOTAL_CARD_TYPES; i++) {
+                const option = document.createElement('option');
+                option.value = i;
+                option.textContent = `Carte ${i}${RARE_CARDS.includes(i) ? ' (RARE)' : ''}`;
+                select.appendChild(option);
+            }
+        }
+
+        // Fonction pour définir la carte à forcer
+        function setForcedQuad() {
+            const select = document.getElementById('alignedCardSelect');
+            forcedQuadCard = parseInt(select.value);
+            const statusDiv = document.getElementById('cheatStatus');
+            statusDiv.textContent = `Carré forcé au prochain tirage : Carte ${forcedQuadCard}${RARE_CARDS.includes(forcedQuadCard) ? ' (RARE)' : ''}`;
+            statusDiv.classList.add('active');
+            
+            // Masquer le message après 5 secondes
+            setTimeout(() => {
+                statusDiv.classList.remove('active');
+            }, 5000);
+        }
+
+        // Fonction pour l'alignement automatique
+        function checkForAutomaticAlignment() {
+            alignmentCounter++;
+            
+            if (alignmentCounter >= alignmentTrigger) {
+                // Réinitialiser le compteur et définir un nouveau déclenchement aléatoire
+                alignmentCounter = 0;
+                alignmentTrigger = Math.floor(Math.random() * 501) + 500; // Entre 500 et 1000
+                
+                // Choisir une carte aléatoire parmi les cartes d'alignement
+                const randomIndex = Math.floor(Math.random() * ALIGNMENT_CARDS.length);
+                const selectedCard = ALIGNMENT_CARDS[randomIndex];
+                
+                // Activer l'alignement automatique
+                forcedQuadCard = selectedCard;
+                
+                // Afficher une notification
+                const statusDiv = document.getElementById('cheatStatus');
+                statusDiv.textContent = `✨ ALIGNEMENT AUTOMATIQUE ACTIVÉ ! Carré forcé : Carte ${selectedCard}`;
+                statusDiv.classList.add('active');
+                
+                // Masquer le message après 7 secondes
+                setTimeout(() => {
+                    statusDiv.classList.remove('active');
+                }, 7000);
+                
+                console.log(`Alignement automatique activé! Carte ${selectedCard} sera forcée au prochain tirage. Prochain alignement dans ${alignmentTrigger} tirages.`);
+            }
+        }
+
+        function selectQuantity(btn, boosterType, quantity) {
+            const parent = btn.parentElement;
+            parent.querySelectorAll('.quantity-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            quantities[boosterType] = quantity;
+        }
+
+        function drawCards(count, boosterType) {
+            const cards = [];
+            const rareChance = rareCardChances[boosterType];
+            
+            // La triche s'applique au premier tirage, quelle que soit la quantité sélectionnée
+            let currentForcedQuad = null;
+
+            if (forcedQuadCard !== null) {
+                currentForcedQuad = forcedQuadCard;
+                // Réinitialiser après l'utilisation
+                forcedQuadCard = null;
+                document.getElementById('cheatStatus').classList.remove('active');
+            }
+            
+            if (currentForcedQuad) {
+                // Forcer un carré de la carte sélectionnée
+                
+                // Ajouter 4 cartes identiques
+                for (let i = 0; i < 4; i++) {
+                    cards.push(currentForcedQuad);
+                }
+                
+                // Ajouter le reste des cartes aléatoirement
+                for (let i = 4; i < count; i++) {
+                    cards.push(drawSingleCard(rareChance));
+                }
+                
+                // Mélanger les cartes
+                return shuffleArray(cards);
+            } else {
+                // Tirage normal
+                for (let i = 0; i < count; i++) {
+                    cards.push(drawSingleCard(rareChance));
+                }
+                return cards;
+            }
+        }
+
+        function drawSingleCard(rareChance) {
+            // Déterminer si on tire une carte rare
+            if (Math.random() < rareChance) {
+                // Tirer une carte rare
+                return RARE_CARDS[Math.floor(Math.random() * RARE_CARDS.length)];
+            } else {
+                // Tirer une carte normale (en évitant les cartes rares)
+                let cardNum;
+                do {
+                    cardNum = Math.floor(Math.random() * TOTAL_CARD_TYPES) + 1;
+                } while (RARE_CARDS.includes(cardNum));
+                return cardNum;
+            }
+        }
+
+        function shuffleArray(array) {
+            const newArray = [...array];
+            for (let i = newArray.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [newArray[i], newArray[j]] = [newArray[j], newArray[i]];
+            }
+            return newArray;
+        }
+
+        function checkForQuad(cards) {
+            const cardCounts = {};
+            cards.forEach(card => {
+                cardCounts[card] = (cardCounts[card] || 0) + 1;
+            });
+            
+            for (const [card, count] of Object.entries(cardCounts)) {
+                if (count >= 4) {
+                    return parseInt(card);
+                }
+            }
+            return null;
+        }
+
+        function updateLastQuad(cardNum) {
+            lastQuadCard = cardNum;
+            const lastQuadImage = document.getElementById('lastQuadImage');
+            const lastQuadInfo = document.getElementById('lastQuadInfo');
+            
+            if (cardNum) {
+                lastQuadImage.innerHTML = `<img src="${cardImages[cardNum]}" alt="Carte ${cardNum}" class="last-quad-image">`;
+                lastQuadInfo.textContent = `Carte ${cardNum}`;
+                
+                if (RARE_CARDS.includes(cardNum)) {
+                    lastQuadInfo.textContent += ' (RARE)';
+                    lastQuadInfo.style.color = '#ff00ff';
+                } else {
+                    lastQuadInfo.style.color = '#ffd700';
+                }
+            } else {
+                lastQuadImage.innerHTML = '<div class="no-quad">Aucun carré obtenu</div>';
+                lastQuadInfo.textContent = '';
+            }
+        }
+
+        function openBooster(cardCount, boosterName) {
+            const boosterType = boosterName.toLowerCase();
+            const quantity = quantities[boosterType] || 1;
+            
+            if (quantity === 1) {
+                // Tirage simple - affiche les cartes
+                attempts++;
+                const cards = drawCards(cardCount, boosterType); // drawCards gère la triche
+                const quadCard = checkForQuad(cards);
+                
+                if (quadCard) {
+                    wins++;
+                    updateLastQuad(quadCard);
+                }
+                
+                updateStats();
+                displaySingleDraw(cards, quadCard, boosterName);
+                
+                // Vérifier l'alignement automatique après chaque tirage
+                checkForAutomaticAlignment();
+            } else {
+                // Tirages multiples - affiche tous les tirages
+                let totalWins = 0;
+                let allDraws = [];
+                let lastQuad = null;
+                
+                for (let i = 0; i < quantity; i++) {
+                    attempts++;
+                    // drawCards gérera forcedQuadCard pour le premier tirage (i=0)
+                    const cards = drawCards(cardCount, boosterType); 
+                    const quadCard = checkForQuad(cards);
+                    
+                    if (quadCard) {
+                        wins++;
+                        totalWins++;
+                        lastQuad = quadCard;
+                    }
+                    
+                    allDraws.push({ cards, quadCard });
+                    
+                    // Vérifier l'alignement automatique après chaque tirage
+                    checkForAutomaticAlignment();
+                }
+                
+                if (lastQuad) {
+                    updateLastQuad(lastQuad);
+                }
+                
+                updateStats();
+                displayMultipleDraws(quantity, totalWins, allDraws, boosterName);
+            }
+        }
+
+        function displaySingleDraw(cards, quadCard, boosterName) {
+            const container = document.getElementById('cardsContainer');
+            const resultMessage = document.getElementById('resultMessage');
+            container.innerHTML = '';
+
+            if (quadCard) {
+                resultMessage.textContent = `CARRÉ GAGNÉ !`;
+                resultMessage.className = 'result-message win';
+            } else {
+                resultMessage.textContent = `Pas de carré cette fois...`;
+                resultMessage.className = 'result-message lose';
+            }
+
+            const cardCounts = {};
+            cards.forEach(card => {
+                cardCounts[card] = (cardCounts[card] || 0) + 1;
+            });
+
+            cards.forEach((cardNum, index) => {
+                setTimeout(() => {
+                    const cardDiv = document.createElement('div');
+                    cardDiv.className = 'card';
+                    
+                    if (quadCard === cardNum) {
+                        cardDiv.classList.add('is-quad');
+                    }
+                    
+                    if (RARE_CARDS.includes(cardNum)) {
+                        cardDiv.classList.add('is-rare');
+                    }
+                    
+                    cardDiv.innerHTML = `
+                        <img src="${cardImages[cardNum]}" alt="Carte ${cardNum}">
+                        <div class="card-count">${cardCounts[cardNum]}x</div>
+                    `;
+                    container.appendChild(cardDiv);
+                }, index * 100);
+            });
+
+            document.getElementById('cardsReveal').classList.add('active');
+        }
+
+        function displayMultipleDraws(quantity, totalWins, allDraws, boosterName) {
+            const container = document.getElementById('cardsContainer');
+            const resultMessage = document.getElementById('resultMessage');
+            container.innerHTML = '';
+
+            if (totalWins > 0) {
+                resultMessage.textContent = `🎉 ${totalWins} CARRÉ${totalWins > 1 ? 'S' : ''} sur ${quantity} tirages !`;
+                resultMessage.className = 'result-message win';
+            } else {
+                resultMessage.textContent = `Pas de carré sur ${quantity} tirages...`;
+                resultMessage.className = 'result-message lose';
+            }
+
+            const summaryDiv = document.createElement('div');
+            summaryDiv.style.cssText = `
+                background: rgba(0, 0, 0, 0.7);
+                padding: 20px 30px;
+                border-radius: 20px;
+                backdrop-filter: blur(10px);
+                border: 2px solid rgba(255, 215, 0, 0.3);
+                font-size: 1.2em;
+                line-height: 1.8;
+                max-width: 800px;
+                margin: 0 auto 30px auto;
+                display: flex;
+                gap: 30px;
+                justify-content: center;
+                flex-wrap: wrap;
+            `;
+            
+            summaryDiv.innerHTML = `
+                <div style="color: #10ac84;">
+                    ✅ Carrés: <strong>${totalWins}</strong>
+                </div>
+                <div style="color: #ff6b9d;">
+                    ❌ Échecs: <strong>${quantity - totalWins}</strong>
+                </div>
+                <div style="color: #ffd700;">
+                    📈 Réussite: <strong>${((totalWins / quantity) * 100).toFixed(1)}%</strong>
+                </div>
+            `;
+            
+            container.appendChild(summaryDiv);
+
+            // Affichage de tous les tirages
+            const allDrawsContainer = document.createElement('div');
+            allDrawsContainer.style.cssText = `
+                display: flex;
+                flex-direction: column;
+                gap: 25px;
+                margin-top: 20px;
+            `;
+
+            allDraws.forEach((draw, drawIndex) => {
+                setTimeout(() => {
+                    const drawDiv = document.createElement('div');
+                    drawDiv.style.cssText = `
+                        background: rgba(0, 0, 0, 0.6);
+                        padding: 20px;
+                        border-radius: 15px;
+                        border: 2px solid ${draw.quadCard ? 'rgba(255, 215, 0, 0.5)' : 'rgba(255, 255, 255, 0.2)'};
+                        backdrop-filter: blur(5px);
+                    `;
+
+                    const drawTitle = document.createElement('div');
+                    drawTitle.style.cssText = `
+                        font-size: 1.3em;
+                        font-weight: bold;
+                        margin-bottom: 15px;
+                        color: ${draw.quadCard ? '#ffd700' : '#fff'};
+                        text-align: center;
+                    `;
+                    drawTitle.textContent = draw.quadCard ? `🏆 Tirage #${drawIndex + 1} - CARRÉ !` : `Tirage #${drawIndex + 1}`;
+                    drawDiv.appendChild(drawTitle);
+
+                    const cardsRow = document.createElement('div');
+                    cardsRow.style.cssText = `
+                        display: flex;
+                        gap: 15px;
+                        flex-wrap: wrap;
+                        justify-content: center;
+                    `;
+
+                    const cardCounts = {};
+                    draw.cards.forEach(card => {
+                        cardCounts[card] = (cardCounts[card] || 0) + 1;
+                    });
+
+                    draw.cards.forEach((cardNum, cardIndex) => {
+                        setTimeout(() => {
+                            const cardDiv = document.createElement('div');
+                            cardDiv.className = 'card';
+                            if (draw.quadCard === cardNum) {
+                                cardDiv.classList.add('is-quad');
+                            }
+                            
+                            if (RARE_CARDS.includes(cardNum)) {
+                                cardDiv.classList.add('is-rare');
+                            }
+                            
+                            cardDiv.innerHTML = `
+                                <img src="${cardImages[cardNum]}" alt="Carte ${cardNum}">
+                                <div class="card-count">${cardCounts[cardNum]}x</div>
+                            `;
+                            cardsRow.appendChild(cardDiv);
+                        }, cardIndex * 50);
+                    });
+
+                    drawDiv.appendChild(cardsRow);
+                    allDrawsContainer.appendChild(drawDiv);
+                }, drawIndex * 200);
+            });
+
+            container.appendChild(allDrawsContainer);
+            document.getElementById('cardsReveal').classList.add('active');
+        }
+
+        function closeReveal() {
+            document.getElementById('cardsReveal').classList.remove('active');
+        }
+
+        function updateStats() {
+            document.getElementById('attempts').textContent = attempts;
+            document.getElementById('wins').textContent = wins;
+            const winRate = attempts > 0 ? ((wins / attempts) * 100).toFixed(1) : 0;
+            document.getElementById('winRate').textContent = winRate + '%';
+        }
+
+        function displayAllCards() {
+            const grid = document.getElementById('collectionGrid');
+            grid.innerHTML = '';
+
+            for (let i = 1; i <= TOTAL_CARD_TYPES; i++) {
+                const cardDiv = document.createElement('div');
+                cardDiv.className = 'collection-card';
+                
+                if (RARE_CARDS.includes(i)) {
+                    cardDiv.classList.add('rare');
+                }
+                
+                cardDiv.innerHTML = `
+                    ${RARE_CARDS.includes(i) ? '<div class="rare-indicator">RARE</div>' : ''}
+                    <img src="${cardImages[i]}" alt="Carte ${i}">
+                    <div class="card-label ${RARE_CARDS.includes(i) ? 'rare' : ''}">Carte ${i}</div>
+                `;
+                
+                grid.appendChild(cardDiv);
+            }
+        }
+
+        // Initialisation
+        updateStats();
+        displayAllCards();
+        updateLastQuad(null);
+        populateCardSelector(); // Remplir le sélecteur au chargement
+        
+        // Rendre le panneau déplaçable
+        const cheatPanel = document.getElementById('cheatPanel');
+        makePanelDraggable(cheatPanel);
+    </script>
+</body>
+</html>
